@@ -179,8 +179,10 @@ void entry(void)
 	set_ipc_name("NET-ne2k");
      
 	//try to detect ne2k
+	grab_console();
 	ne2k_detect(ne2k);
-     
+     	release_console();
+	
 	while(1) i_give_up();
 }
 
@@ -188,8 +190,8 @@ void ne2k_detect(struct netdevice *dev)
 {
 	int *port;
 	
-	//grab_ioports(0, 1);
-//	grab_ioports(0x80, 1);
+	// grab_ioports(0, 1);
+	// grab_ioports(0x80, 1);
 	
 	// probe for card at address 
 	for (port = &netcard_portlist[0]; *port; port++)
@@ -198,12 +200,10 @@ void ne2k_detect(struct netdevice *dev)
 
 		if(inportb(*port) != 0xff)
 		{
-			//grab_startup_lock();
 			print("NE2K: Found Network adapter\n");
 			
 			// now install adapter
 			print("%d\n", ne_probe1(dev, *port));
-			//release_startup_lock();
 			return;
 		}else{
 			release_ioports(*port, 0x10);
