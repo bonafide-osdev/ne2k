@@ -1,5 +1,5 @@
 MODULE_NAME = ne2k
-C_CODE = ne2k.c
+C_CODE = main.c setup.c interrupt.c func.c
 ASM_CODE = 
 CLEAN = 
 ALL_TARGETS =
