@@ -35,7 +35,7 @@ static int ne_probe1(struct netdevice *dev, int ioaddr);
 static inline char inb_p(short addr)
 {
 	char ret = inportb(addr);
-	inportb(0x80);
+	outportb(0x80, 0);
 	return ret;
 }
 
@@ -43,7 +43,7 @@ static inline char inb_p(short addr)
 static inline void outb_p(char data, short addr)
 {
 	outportb(addr, data);
-	inportb(0x80);
+	outportb(0x80, 0);
 }
 
 
