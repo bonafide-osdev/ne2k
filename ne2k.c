@@ -198,12 +198,12 @@ void ne2k_detect(struct netdevice *dev)
 
 		if(inportb(*port) != 0xff)
 		{
-			grab_startup_lock();
+			//grab_startup_lock();
 			print("NE2K: Found Network adapter\n");
 			
 			// now install adapter
 			print("%d\n", ne_probe1(dev, *port));
-			release_startup_lock();
+			//release_startup_lock();
 			return;
 		}else{
 			release_ioports(*port, 0x10);
