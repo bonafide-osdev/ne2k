@@ -202,7 +202,7 @@ void ne2k_detect(struct netdevice *dev)
 			print("NE2K: Found Network adapter\n");
 			
 			// now install adapter
-			ne_probe1(dev, *port);
+			print("%d\n", ne_probe1(dev, *port));
 			release_startup_lock();
 			return;
 		}else{
