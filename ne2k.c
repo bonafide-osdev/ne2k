@@ -51,8 +51,6 @@
 
 #define ENISR_ALL    0x3f
 
-#define NE_DATAPORT  0x10
-
 #define E8390_RXOFF 0x20		/* EN0_RXCR: Accept no packets */
 #define E8390_TXOFF 0x02		/* EN0_TXCR: Transmitter off */
 #define NS_RESET    0x1f	
@@ -127,7 +125,8 @@ int ne2k_probe(int ioaddr){
 	inportb(ioaddr + 0x0d);
 	inportb(ioaddr + 0x0e);
 	inportb(ioaddr + 0x0f);
-	{
+	
+	//{
 		struct {unsigned char value, offset; } program_seq[] = {
 			{E8390_NODMA+E8390_PAGE0+E8390_STOP, E8390_CMD}, // Select page 0
 			{0x48,      EN0_DCFG},      // Set byte-wide (0x48) access. 
@@ -143,9 +142,9 @@ int ne2k_probe(int ioaddr){
 			{0x00,      EN0_RSARHI},
 			{E8390_RREAD+E8390_START, E8390_CMD},
 		};
-		for (i = 0; i < (int)(sizeof(program_seq)/sizeof(program_seq[0])); i++)
+		for (i = 0; i < /*sizeof(program_seq)/sizeof(program_seq[0])*/13; i++)
 			outportb(ioaddr + program_seq[i].offset,program_seq[i].value);
-	}
+	//}
 
 	for(i = 0; i < 32; i+=2) {
 		SA_prom[i] = inportb(ioaddr + NE_DATAPORT);
@@ -161,13 +160,18 @@ int ne2k_probe(int ioaddr){
 		outportb(ioaddr + EN0_DCFG,0x49);
 	// We used to reset the ethercard here, but it doesn't seem to be necessary. 
 	// Un-double the SA_prom values. 
-		//for (i = 0; i < 16; i++)
-		//	SA_prom[i] = SA_prom[i+i];
+		for (i = 0; i < 16; i++) {
+			print("%x ", SA_prom[i]);
+			SA_prom[i] = SA_prom[i+i];
+			
+		}
 	}
+	
+	outportb(ioaddr , inportb(ioaddr) | E8390_PAGE1 | E8390_NODMA);
 
 	for(i=0;i<6;i++){
 		//dev->net.mac[i] = SA_prom[i];
-		print("%x ", SA_prom[i]);
+		//print("%x ", SA_prom[i]);
 	}/*
 	for(i=0;i<6;i++){
 		dev->net.broadcast[i] = 0xff;
