@@ -201,6 +201,7 @@ void ne2k_detect(struct netdevice *dev)
 			return;
 		}
 	}
+
 	print("NE2K: No network adapters found\n");
 }
 
