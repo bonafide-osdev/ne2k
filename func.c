@@ -93,7 +93,7 @@ int ne_send(struct net_dev *dev , int count , char *buf){
 	int rc;
 
 	while((s = inportb(dev->ioaddr)) & E8390_TRANS){
-		i_give_up(); // wait a little while
+		yield(); // wait a little while
 	}
 
 	if((rc = pc_2_ne(dev,count,buf,0x40 << 8))!=-1){

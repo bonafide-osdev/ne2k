@@ -26,6 +26,6 @@ void entry(void){
 	// start sending/recving packets
 
 	do {
-		i_give_up(); // nothing to do here yet
+		yield(); // nothing to do here yet
 	} while(1);
 }

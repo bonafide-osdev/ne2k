@@ -181,7 +181,7 @@ void entry(void)
 	//try to detect ne2k
 	ne2k_detect(ne2k);
      	
-	while(1) i_give_up();
+	while(1) yield();
 }
 
 void ne2k_detect(struct netdevice *dev)
