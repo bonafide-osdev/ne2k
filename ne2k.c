@@ -187,12 +187,17 @@ void entry(void)
 void ne2k_detect(struct netdevice *dev)
 {
 	int *port;
-
+	
+	//grab_ioports(0, 1);
+	grab_ioports(0x80, 1);
+	
 	// probe for card at address 
 	for (port = &netcard_portlist[0]; *port; port++)
 	{
-     		if(inportb(*port) != 0xff)
-     		{
+		grab_ioports(*port, 0x1f);
+
+		if(inportb(*port) != 0xff)
+		{
 			grab_startup_lock();
 			print("NE2K: Found Network adapter\n");
 			
@@ -200,6 +205,8 @@ void ne2k_detect(struct netdevice *dev)
 			ne_probe1(dev, *port);
 			release_startup_lock();
 			return;
+		}else{
+			release_ioports(*port, 0x10);
 		}
 	}
 
