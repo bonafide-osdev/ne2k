@@ -23,12 +23,11 @@
 #define ENODEV 0
 #define HZ 1000
 #define ETHER_ADDR_LEN 16
+
 //ne2k search ports
 int netcard_portlist[] = { 0x300, 0x280, 0x320, 0x340, 0x360, 0};
 
 //prototypes
-void ne2k_setup(int ioaddr);
-int ne2k_probe(int ioaddr);
 void ne2k_detect(struct netdevice *dev);
 static int ne_probe1(struct netdevice *dev, int ioaddr);
 
@@ -75,25 +74,33 @@ static int ne_probe1(struct netdevice *dev, int ioaddr)
 	}
     }
 
-    print("NE*000 ethercard probe at %x:", ioaddr);
+    print("NE2K: ethercard probe at 0x%x:", ioaddr);
 
     /* Reset card. Who knows what dain-bramaged state it was left in. */
-    {	
+
     	//unsigned long reset_start_time = jiffies;
 
 	/* DON'T change these to inb_p/outb_p or reset will fail on clones. */
-	outportb(inportb(ioaddr + NE_RESET), ioaddr + NE_RESET);
+	outportb(ioaddr + NE_RESET, inportb(ioaddr + NE_RESET));
 
-	inb_p(ioaddr + EN0_ISR);
+	while ((inportb(ioaddr + EN0_ISR) & ENISR_RESET) == 0)
+	{
+			__asm__ volatile("nop\n\t"
+				"nop\n\t"
+				"nop\n\t"
+				"nop\n\t"
+				"nop\n\t"
+				"nop\n\t");
+	}
 
 	outb_p(0xff, ioaddr + EN0_ISR);		/* Ack all intr. */
-    }
+
 
     /* Read the 16 bytes of station address PROM.
        We must first initialize registers, similar to NS8390_init(eifdev, 0).
        We can't reliably read the SAPROM address without this.
        (I learned the hard way!). */
-    {
+
 	struct {unsigned char value, offset; } program_seq[] = {
 	    {E8390_NODMA+E8390_PAGE0+E8390_STOP, E8390_CMD}, /* Select page 0*/
 	    {0x48,	EN0_DCFG},	/* Set byte-wide (0x48) access. */
@@ -112,7 +119,6 @@ static int ne_probe1(struct netdevice *dev, int ioaddr)
 	for (i = 0; i < (int)(sizeof(program_seq)/sizeof(program_seq[0])); i++)
 	    outb_p(program_seq[i].value, ioaddr + program_seq[i].offset);
 
-    }
     for(i = 0; i < 32 /*sizeof(SA_prom)*/; i+=2) {
 	SA_prom[i] = inportb(ioaddr + NE_DATAPORT);
 	SA_prom[i+1] = inportb(ioaddr + NE_DATAPORT);
@@ -185,7 +191,7 @@ void ne2k_detect(struct netdevice *dev)
 	{
      		if(inportb(*port) != 0xff)
      		{
-			print("NE2K: Found Network adapter\nPort: %i\n", *port);
+			print("NE2K: Found Network adapter\n");
 			
 			// now install adapter
 			ne_probe1(dev, *port);
@@ -195,13 +201,4 @@ void ne2k_detect(struct netdevice *dev)
 	print("NE2K: No network adapters found\n");
 }
 
-void ne2k_setup(int ioaddr)
-{
-	(void)ioaddr; // not used yet
-    	//init network card
-	//ne2k_probe(ioaddr);
 
-	//register network card with netBase
-	//thread_num netBase = find_ipc_name("NET-base");
-	//send_ipc(netBase, 0, NULL, 0, NULL, 0);
-}
