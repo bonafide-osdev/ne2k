@@ -146,6 +146,7 @@ static int ne_probe1(struct netdevice *dev, int ioaddr)
 	dev->dev_addr[i] = SA_prom[i];
 	print(" %x", SA_prom[i]);
     }
+	print("\n");
 
     neX000 = (SA_prom[14] == 0x57  &&  SA_prom[15] == 0x57);
     ctron =  (SA_prom[0] == 0x00 && SA_prom[1] == 0x00 && SA_prom[2] == 0x1d);
