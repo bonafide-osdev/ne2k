@@ -19,7 +19,9 @@ void entry(void){
 		return;
 	}
 
-	create_thread(interrupt_handler,1024,"pi",dev,dev->irq);
+	// Without an IRQ there is nothing to wait for (waiting for IRQ 0 returns at once)
+	if(dev->irq != 0)
+		create_thread(interrupt_handler,1024,"pi",dev,dev->irq);
 
 	// start sending/recving packets
 
