@@ -15,7 +15,7 @@ void entry(void){
 	memset(dev, 0, sizeof(struct net_dev)); // priv starts unset
 	dev->ioaddr = 0;
 	if(!ne_probe(dev)){
-		printf("No NE2k found\n");
+		dprintf("No NE2k found\n");
 		return;
 	}
 

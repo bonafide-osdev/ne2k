@@ -73,7 +73,7 @@ bool ne1probe(int ioaddr, struct net_dev *dev){
 		}
 	}
 
-	printf("Probe at 0x%x is probably NE2k\n",ioaddr);
+	dprintf("Probe at 0x%x is probably NE2k\n",ioaddr);
 	
 	// Read the SAPROM now , decide if its 8 bit or 16 bit interface
 	{
@@ -152,7 +152,7 @@ bool ne1probe(int ioaddr, struct net_dev *dev){
 
 	dev->ioaddr = ioaddr; // i think were done lets set the ioaddr in the dev struct
 
-	printf("NE2k found at 0x%x, mac %x:%x:%x:%x:%x:%x irq assumed %i\n",dev->ioaddr,dev->net.mac[0],dev->net.mac[1],dev->net.mac[2],dev->net.mac[3],dev->net.mac[4],dev->net.mac[5],dev->irq); // tell us all about the ne2k adaptor
+	dprintf("NE2k found at 0x%x, mac %x:%x:%x:%x:%x:%x irq assumed %i\n",dev->ioaddr,dev->net.mac[0],dev->net.mac[1],dev->net.mac[2],dev->net.mac[3],dev->net.mac[4],dev->net.mac[5],dev->irq); // tell us all about the ne2k adaptor
 
 	ethdev_init(dev);
 
