@@ -8,6 +8,7 @@
 #include "malloc.h"
 #include "../include/net/device.h"
 #include "../include/net/ne2k.h"
+#include "locks.h"
 
 #define NE_BASE	 (dev->base_addr)
 #define NE_CMD	 	0x00
@@ -191,10 +192,12 @@ void ne2k_detect(struct netdevice *dev)
 	{
      		if(inportb(*port) != 0xff)
      		{
+			grab_startup_lock();
 			print("NE2K: Found Network adapter\n");
 			
 			// now install adapter
 			ne_probe1(dev, *port);
+			release_startup_lock();
 			return;
 		}
 	}
