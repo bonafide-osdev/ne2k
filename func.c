@@ -53,9 +53,42 @@ int pc_2_ne(struct net_dev *dev, int count , char *buf, const int start_page){
 	return count;
 }
 
-// int ne_2_pc( ill work on her in the morning
+int ne_2_pc(struct net_dev *dev , int count , char *buf , int ring_offset){
+	int i;
+	//int xfer_count = count;
+	int nic_base = dev->ioaddr;
+	unsigned short *sbuf = (unsigned short *)buf;
+	if(ei_status.dmaing){
+		return 0;
+	}
 
-int ne_send(struct net_dev *dev, int count , char *buf){
+	ei_status.dmaing |= 0x01;
+	
+	outb_p(nic_base + NE_CMD , E8390_NODMA + E8390_PAGE0 + E8390_START);
+	outb_p(nic_base + EN0_RCNTLO , count & 0xff);
+	outb_p(nic_base + EN0_RCNTHI , count >> 8);
+	outb_p(nic_base + EN0_RSARLO , ring_offset & 0xff);
+	outb_p(nic_base + EN0_RSARHI , ring_offset >> 8);
+	outb_p(nic_base + NE_CMD , E8390_RREAD + E8390_START);
+	if(ei_status.word16){
+		// insw(nic_base + NE_DATAPORT , buf , count >> 1);
+		for(i=0;i+1<count;i+=2){ // whole words; an odd last byte follows
+			sbuf[i>>1] = inportw(dev->ioaddr + NE_DATAPORT);
+		}
+		if(count & 0x01)
+			buf[count-1] = inportb(nic_base + NE_DATAPORT);
+	}else {
+		// insb(nic_base + NE_DATAPORT , buf , count);
+		for(i=0;i<count;i++){
+			buf[i] = inportb(dev->ioaddr + NE_DATAPORT);
+		}
+	}
+
+	ei_status.dmaing &= ~0x01;
+	return ring_offset + count;
+}
+
+int ne_send(struct net_dev *dev , int count , char *buf){
 	u8 s;
 	int rc;
 

@@ -149,8 +149,11 @@ bool ne_probe(struct net_dev *dev);
 bool ne1probe(int ioaddr, struct net_dev *dev);
 int ethdev_init(struct net_dev *dev);
 void NS8390_init(struct net_dev *dev, int startp);
+
+
 void interrupt_handler(struct net_dev *dev,int irq);
 int pc_2_ne(struct net_dev *dev, int count , char *buf, const int start_page);
 int ne_send(struct net_dev *dev, int count , char *buf);
+int ne_2_pc(struct net_dev *dev , int count , char *buf , int ring_offset);
 
 #endif

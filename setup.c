@@ -161,7 +161,7 @@ bool ne1probe(int ioaddr, struct net_dev *dev){
 	ei_status.word16 = (wordlength == 2);
 	ei_status.rx_start_page = start_page + TX_PAGES;
 
-	NS8390_init(dev,0);
+	NS8390_init(dev,1); // and start her up
 	return true;
 }
 
