@@ -25,7 +25,7 @@ void ne2k_setup(int ioaddr);
 void entry(void)
 {
      //housekeeping
-     set_ipc_name("ne2k");
+     set_ipc_name("NET-ne2k");
      
      //try to detect ne2k
      ne2k_detect();
