@@ -75,7 +75,7 @@ static int ne_probe1(struct netdevice *dev, int ioaddr)
 	}
     }
 
-    print("NE2K: ethercard probe at 0x%x:", ioaddr);
+    printf("NE2K: ethercard probe at 0x%x:", ioaddr);
 
     /* Reset card. Who knows what dain-bramaged state it was left in. */
 
@@ -144,9 +144,9 @@ static int ne_probe1(struct netdevice *dev, int ioaddr)
 
     for(i = 0; i < ETHER_ADDR_LEN; i++) {
 	dev->dev_addr[i] = SA_prom[i];
-	print(" %x", SA_prom[i]);
+	printf(" %x", SA_prom[i]);
     }
-	print("\n");
+	printf("\n");
 
     neX000 = (SA_prom[14] == 0x57  &&  SA_prom[15] == 0x57);
     ctron =  (SA_prom[0] == 0x00 && SA_prom[1] == 0x00 && SA_prom[2] == 0x1d);
@@ -179,10 +179,8 @@ void entry(void)
 	set_ipc_name("NET-ne2k");
      
 	//try to detect ne2k
-	grab_console();
 	ne2k_detect(ne2k);
-     	release_console();
-	
+     	
 	while(1) i_give_up();
 }
 
@@ -200,17 +198,17 @@ void ne2k_detect(struct netdevice *dev)
 
 		if(inportb(*port) != 0xff)
 		{
-			print("NE2K: Found Network adapter\n");
+			printf("NE2K: Found Network adapter\n");
 			
 			// now install adapter
-			print("%d\n", ne_probe1(dev, *port));
+			printf("%d\n", ne_probe1(dev, *port));
 			return;
 		}else{
 			release_ioports(*port, 0x10);
 		}
 	}
 
-	print("NE2K: No network adapters found\n");
+	printf("NE2K: No network adapters found\n");
 }
 
 
