@@ -36,7 +36,7 @@ static int ne_probe1(struct netdevice *dev, int ioaddr);
 static inline char inb_p(short addr)
 {
 	char ret = inportb(addr);
-	outportb(0x80, 0);
+//	outportb(0x80, 0);
 	return ret;
 }
 
@@ -44,7 +44,7 @@ static inline char inb_p(short addr)
 static inline void outb_p(char data, short addr)
 {
 	outportb(addr, data);
-	outportb(0x80, 0);
+//	outportb(0x80, 0);
 }
 
 
@@ -189,7 +189,7 @@ void ne2k_detect(struct netdevice *dev)
 	int *port;
 	
 	//grab_ioports(0, 1);
-	grab_ioports(0x80, 1);
+//	grab_ioports(0x80, 1);
 	
 	// probe for card at address 
 	for (port = &netcard_portlist[0]; *port; port++)
