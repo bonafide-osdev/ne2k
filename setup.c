@@ -14,7 +14,6 @@
 #define NESM_START_PG	0x40	/* First page of TX buffer */
 #define NESM_STOP_PG	0x80	/* Last page +1 of RX ring */
 
-#define ENODEV 0
 #define HZ 1000
 #define ETHER_ADDR_LEN 16
 
