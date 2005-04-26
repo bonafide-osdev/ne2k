@@ -11,6 +11,8 @@
 struct net_dev *dev;
 
 void entry(void){
+	u32 code;
+	thread_num sender;
 	dev = malloc(sizeof(struct net_dev));
 	memset(dev, 0, sizeof(struct net_dev)); // priv starts unset
 	dev->ioaddr = 0;
@@ -26,6 +28,6 @@ void entry(void){
 	// start sending/recving packets
 
 	do {
-		yield(); // nothing to do here yet
+		receive_ipc(&sender,&code,NULL,0,NULL,0); // nothing to do here yet (blocks, rather than yielding)
 	} while(1);
 }
