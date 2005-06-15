@@ -109,12 +109,12 @@ struct net_dev{
 };
 
 struct ei_device {
-	int open:1;
-	int word16:1;
-	int txing:1;
-	int dmaing:2;
-	int irqlock:1;
-	int pingpong:1;
+	unsigned open:1;
+	unsigned word16:1;
+	unsigned txing:1;
+	unsigned dmaing:2;
+	unsigned irqlock:1;
+	unsigned pingpong:1;
 
 	unsigned char tx_start_page, rx_start_page, stop_page;
 	unsigned char current_page;
