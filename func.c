@@ -40,7 +40,7 @@ int pc_2_ne(struct net_dev *dev, int count , char *buf, const int start_page){
 	if(ei_status.word16){
 		//outsw(dev->ioaddr + NE_DATAPORT, buf, count >> 1);
 		for(i=0;i<count;i+=2){
-			outportw(dev->ioaddr + NE_DATAPORT, (unsigned short)((buf[i] << 8) + buf[i+1]));
+			outportw(dev->ioaddr + NE_DATAPORT, (unsigned short)((u8)buf[i] | ((u8)buf[i+1] << 8)));
 		}
 	}else{
 		//outsb(dev->ioaddr + NE_DATAPORT, buf, count);
@@ -96,7 +96,7 @@ int ne_send(struct net_dev *dev , int count , char *buf){
 		yield(); // wait a little while
 	}
 
-	if((rc = pc_2_ne(dev,count,buf,0x40 << 8))!=-1){
+	if((rc = pc_2_ne(dev,count,buf,0x40))!=-1){
 		outb_p(dev->ioaddr + EN0_TPSR , 0x40);
 		outb_p(dev->ioaddr + EN0_TCNTLO , count & 0xff);
 		outb_p(dev->ioaddr + EN0_TCNTHI , count >> 8);
