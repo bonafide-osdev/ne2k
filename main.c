@@ -15,8 +15,6 @@ static void test_irq(int irq){
 }
 
 void entry(void){
-	u32 code;
-	thread_num sender;
 	dev = malloc(sizeof(struct net_dev));
 	memset(dev, 0, sizeof(struct net_dev)); // priv starts unset
 	dev->ioaddr = 0;
@@ -41,6 +39,7 @@ void entry(void){
 		free(test);
 	}
 	do {
-		receive_ipc(&sender,&code,NULL,0,NULL,0); // nothing to do here yet (blocks, rather than yielding)
+		struct ipc_mesg ipc_in = { .to = INVALID_PID };
+		receive_ipc(&ipc_in); // nothing to do here yet (blocks, rather than yielding)
 	} while(1);
 }

@@ -7,6 +7,8 @@
 #include "string.h"
 #include "malloc.h"
 #include "main.h"
+#include "types.h"
+#include "time.h"
 #include "shared.h"
 
 #define NE1SM_START_PG	0x20	/* First page of TX buffer */
