@@ -28,7 +28,7 @@ void entry(void){
 	// any more): 10 is assumed (svn r754 always used it)
 	if(dev->irq == 0)
 		dev->irq = 10;
-	create_thread(interrupt_handler,1024,"pi",dev,dev->irq);
+	create_thread(interrupt_handler,8192,"pi",dev,dev->irq);
 
 	// start sending/recving packets
 	// (a test: 100 bytes of 0xFF)
