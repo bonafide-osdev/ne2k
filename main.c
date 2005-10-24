@@ -15,6 +15,7 @@ static void test_irq(int irq){
 }
 
 void entry(void){
+	set_ipc_name("ne2k");
 	dev = malloc(sizeof(struct net_dev));
 	memset(dev, 0, sizeof(struct net_dev)); // priv starts unset
 	dev->ioaddr = 0;
